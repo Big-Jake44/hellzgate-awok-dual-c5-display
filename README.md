@@ -4,11 +4,23 @@
 <img src="images/v20_awok_slot10_landscape_native.png" alt="v20 landscape (320x240), Evil Santa, nodes 1-10 with Slot 10 shown, NODES UP 10/10 (render from the firmware drawing code, not a hardware photo)" width="320">
 <img src="images/v20_awok_slot10_grinch_portrait_native.png" alt="v20 portrait, Solo Evil Grinch, Neon Green theme, nodes 1-10 with Slot 10 shown (render from the firmware drawing code, not a hardware photo)" width="240">
 
-*The images are renders produced by the firmware's own drawing code (host render test), not hardware photos.*
+*The three images above are renders produced by the firmware's own drawing code (host render test), not hardware photos. They were rendered before the ~55% background update, so their PCB background is the older, dimmer one.*
 
-**Latest version: v20** (December 21, 2026). This is the Hellzgate cluster display firmware ported to the **white-port** screen chip of the **AWOK Dual C5 Touch**, built with **TouchCS9** (touch chip-select on GPIO 9), an **upright portrait default** on boot, and **Slot 10 support (nodes 1–10)**. Release: [v20](https://github.com/Big-Jake44/hellzgate-awok-dual-c5-display/releases/tag/v20). Source: [src/](src/). Bin and checksum: [bins/](bins/).
+**~55% PCB background: before (30%) vs after (~55%)**
+
+<img src="images/v20_awok_bg_55pct_preview.png" alt="AWOK Dual C5 Touch white port, Hellzgate v20 Slot 10: PCB background before (30% build) vs after (~55% build, original un-dimmed PCB max 0x7B7B8C scaled 1.10x, about 55% luminance), Evil Santa and Solo Evil Grinch in portrait (render, not a hardware photo)" width="900">
+
+**Latest version: v20** (December 21, 2026). This is the Hellzgate cluster display firmware ported to the **white-port** screen chip of the **AWOK Dual C5 Touch**, built with **TouchCS9** (touch chip-select on GPIO 9), an **upright portrait default** on boot, and **Slot 10 support (nodes 1–10)**. The current v20 bin also includes the **ESP32-C5 backlight fix** (LEDC channel 0) and the **brighter ~55% PCB background**. Release: [v20](https://github.com/Big-Jake44/hellzgate-awok-dual-c5-display/releases/tag/v20). Source: [src/](src/). Bin and checksum: [bins/](bins/).
 
 The matching CYD builds (2.8" ESP32-2432S028R and 3.2" ESP32-E) live in [Big-Jake44/hellzgate-cyd-firmware](https://github.com/Big-Jake44/hellzgate-cyd-firmware).
+
+## Latest v20 Update (December 21, 2026)
+
+The v20 bin in this repo and in the v20 release was rebuilt with two changes. The file name stays the same, so check the SHA-256 below to be sure you have the new one.
+
+- **Backlight fix (ESP32-C5 LEDC channel 0).** The sketch used LEDC channel 7 for the backlight PWM, but the ESP32-C5 only has 6 LEDC channels (0–5), so attaching the backlight could fail. The AWOK C5 board now sets `#define HZ_BL_PWM_CH 0` in [src/board_config.h](src/board_config.h), so the brightness dimmer drives the backlight on GPIO 8 correctly.
+- **Brighter ~55% PCB background.** The dark PCB background is regenerated from the original un-dimmed HellzGate PCB palette, scaled by 1.10× so the brightest traces reach about 55% luminance ([src/v19_bg_pal.h](src/v19_bg_pal.h)). The per-theme tints are unchanged. The comparison image at the top shows the earlier 30% background next to the new ~55% one.
+- **New SHA-256:** `f082392b524278bfad1537fc9c097846e6510d60b326b7de6a6b481b312c0752` (the previous v20 build was `1235f2e0de0590900ed7f4a3e433c4c8e3b01c96ea3584e80de023e69131e00c`).
 
 ## Hardware / Board
 
@@ -108,7 +120,7 @@ py -m esptool --chip esp32c5 --port COMx erase-flash
 |---|---|
 | File | `Hellzgate_Display_AWOK_DualC5_WhitePort_TouchCS9_Slot10_v20_merged_0x0.bin` |
 | Size | 8,192,000 bytes |
-| SHA-256 | `1235f2e0de0590900ed7f4a3e433c4c8e3b01c96ea3584e80de023e69131e00c` |
+| SHA-256 | `f082392b524278bfad1537fc9c097846e6510d60b326b7de6a6b481b312c0752` |
 
 Check the download:
 

@@ -74,6 +74,7 @@
   #define HZ_PARK_UNUSED_PINS      0      // GPIO 27 = RGB LED on Marauder V8-class boards; left alone
   #define HZ_NO_TOUCH_IRQ_SLEEP    1      // ESP32-C5 has no ext0 wake and the PENIRQ pin is unknown: Deep Sleep disabled
   #define HZ_DEFAULT_ROT           1      // Big, Dec 21 2026: AWOK C5 boots in PORTRAIT (rotate step 1 -> TFT_eSPI rotation 2)
+  #define HZ_BL_PWM_CH             0      // ESP32-C5 has only 6 LEDC channels (0..5); default ch 7 fails ledcAttachChannel()
   #if HZ_AWOK_TOUCH_CS == 3
   #define HZ_BOARD_SHORT           "AWOK C5 ILI9341 T3"
   #else
